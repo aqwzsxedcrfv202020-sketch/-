@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فلافل الأسطورة | الموقع الرسمي للقناة</title>
+    <meta name="description" content="الموقع الرسمي لقناة يوتيوب فلافل الأسطورة - تلاوات قرآنية، يوميات، وتحديات ممتعة.">
+    
+    <!-- Google tag (gtag.js) - إحصائيات جوجل Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        // استبدل G-XXXXXXXXXX بمعرّف القياس الخاص بك من analytics.google.com عند التفعيل
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <!-- خط القاهرة العربي من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#f59e0b',
+                            amber: '#d97706',
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            red: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b1120;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        
+        .hero-glow {
+            background: radial-gradient(circle at 50% 30%, rgba(245, 158, 11, 0.18) 0%, rgba(239, 68, 68, 0.08) 45%, rgba(11, 17, 32, 0) 75%);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .video-card:hover .play-overlay {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .video-card:hover .thumb-img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- الشريط العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- الشعار واسم القناة -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:rotate-6 transition-transform">
+                    <span class="text-xl sm:text-2xl" role="img" aria-label="فلافل">🧆</span>
+                </div>
+                <div>
+                    <span class="font-black text-lg sm:text-xl tracking-tight bg-gradient-to-l from-amber-300 via-amber-400 to-orange-500 bg-clip-text text-transparent block leading-none">
+                        فلافل الأسطورة
+                    </span>
+                    <span class="text-xs text-slate-400 font-semibold mt-1 block">الموقع الرسمي للقناة</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
+                <a href="#home" class="hover:text-amber-400 transition-colors">الرئيسية</a>
+                <a href="#videos" class="hover:text-amber-400 transition-colors">أحدث الفيديوهات</a>
+                <a href="#about" class="hover:text-amber-400 transition-colors">عن القناة</a>
+                <a href="#suggest" class="hover:text-amber-400 transition-colors">اقترح فكرة</a>
+            </nav>
+
+            <!-- زر الاشتراك السريع -->
+            <a href="https://www.youtube.com/results?search_query=%D9%81%D9%84%D8%A7%D9%81%D9%84+%D8%A7%D9%84%D8%A7%D8%B3%D8%B7%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-red-600/30 transition-all">
+                <i class="fa-brands fa-youtube text-base sm:text-lg"></i>
+                <span>اشترك الآن</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 hero-glow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <!-- شارة ترحيبية -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs sm:text-sm font-bold mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                <span>أهلاً بكم في عالم فلافل الأسطورة على يوتيوب</span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white leading-tight mb-6">
+                مرحباً بكم في قناة
+                <span class="block sm:inline bg-gradient-to-l from-amber-300 via-orange-400 to-red-500 bg-clip-text text-transparent mt-1 sm:mt-0">
+                    فلافل الأسطورة 🧆🔥
+                </span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg leading-relaxed mb-8 font-medium">
+                المكان الرسمي لمتابعة أحدث مقاطع القناة؛ من التلاوات القرآنية العطرة بأجمل الأصوات إلى اليوميات العفوية واللحظات الممتعة مع الأصدقاء.
+            </p>
+
+            <!-- أزرار الإجراءات -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#videos"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black px-8 py-3.5 rounded-2xl shadow-xl shadow-amber-500/20 transition-all active:scale-95">
+                    <i class="fa-solid fa-play"></i>
+                    <span>شاهد أحدث الفيديوهات</span>
+                </a>
+                <a href="https://www.youtube.com/results?search_query=%D9%81%D9%84%D8%A7%D9%81%D9%84+%D8%A7%D9%84%D8%A7%D8%B3%D8%B7%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-3 glass-card hover:bg-slate-800 text-white font-bold px-8 py-3.5 rounded-2xl transition-all active:scale-95">
+                    <i class="fa-brands fa-youtube text-red-500 text-xl"></i>
+                    <span>زيارة القناة على يوتيوب</span>
+                </a>
+            </div>
+
+            <!-- بطاقات الإحصائيات (شاملة عدّاد الزوار المباشر) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto mt-14">
+                <div class="glass-card p-4 sm:p-5 rounded-2xl text-center border-b-2 border-amber-500/50">
+                    <div class="text-2xl sm:text-3xl font-black text-amber-400 mb-1" id="live-visitors-count">0</div>
+                    <div class="text-xs sm:text-sm text-slate-300 font-bold">
+                        <i class="fa-solid fa-users text-amber-400 ml-1"></i>زوار الموقع
+                    </div>
+                </div>
+                <div class="glass-card p-4 sm:p-5 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">+3,660</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-semibold">إجمالي مشاهدات القناة</div>
+                </div>
+                <div class="glass-card p-4 sm:p-5 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-black text-red-400 mb-1">+197</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-semibold">إعجاب على المقاطع</div>
+                </div>
+                <div class="glass-card p-4 sm:p-5 rounded-2xl text-center">
+                    <div class="text-2xl sm:text-3xl font-black text-sky-400 mb-1">100%</div>
+                    <div class="text-xs sm:text-sm text-slate-400 font-semibold">محتوى ممتع وهادف</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم فيديوهات القناة -->
+    <section id="videos" class="py-14 sm:py-20 bg-slate-900/50 border-y border-slate-800/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-amber-400 font-bold text-sm tracking-wide block mb-1">مكتبة القناة</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white">أحدث الفيديوهات المرفوعة</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">
+                    اختر أي فيديو من القائمة بالأسفل لتشغيله مباشرة داخل المشغل.
+                </p>
+            </div>
+
+            <!-- مشغل الفيديو المدمج داخل الصفحة -->
+            <div id="inline-player-section" class="mb-10 glass-card rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl shadow-amber-500/5">
+                <div class="p-4 sm:px-6 sm:py-4 bg-slate-900/90 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+                        <h3 id="active-video-title" class="text-white font-black text-base sm:text-lg">
+                            سورة التكاثر بصوت جميل
+                        </h3>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs text-slate-300 font-bold">
+                        <span id="active-video-views" class="bg-slate-800 px-3 py-1 rounded-lg">
+                            <i class="fa-solid fa-eye text-amber-400 ml-1"></i> 3,325 مشاهدة
+                        </span>
+                        <span id="active-video-likes" class="bg-slate-800 px-3 py-1 rounded-lg">
+                            <i class="fa-solid fa-thumbs-up text-emerald-400 ml-1"></i> 185
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- إطار الفيديو المتجاوب -->
+                <div class="relative w-full aspect-video bg-black">
+                    <iframe id="inlineYoutubeFrame"
+                            class="w-full h-full border-0"
+                            src="https://www.youtube.com/embed/1WUzcngGg8A?rel=0&modestbranding=1"
+                            title="مشغل فيديو قناة فلافل الأسطورة"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="p-4 sm:px-6 bg-slate-900/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-400">
+                    <p id="active-video-desc">تلاوة عطرة ومريحة للقلب لسورة التكاثر بصوت جميل ومؤثر.</p>
+                    <a id="active-video-yt-link" href="https://www.youtube.com/watch?v=1WUzcngGg8A" target="_blank" rel="noopener noreferrer"
+                       class="shrink-0 inline-flex items-center gap-2 bg-red-600/20 hover:bg-red-600/30 text-red-400 hover:text-red-300 border border-red-500/30 px-3.5 py-2 rounded-xl font-bold transition-colors">
+                        <i class="fa-brands fa-youtube"></i>
+                        <span>مشاهدة على يوتيوب مباشرة</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- شبكة عرض الفيديوهات -->
+            <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- سيتم تعبئة البطاقات تلقائياً عبر الجافاسكربت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم عن القناة -->
+    <section id="about" class="py-14 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+                <div class="absolute -left-16 -top-16 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-4 flex justify-center">
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-tr from-amber-500 via-orange-500 to-red-600 p-1 shadow-2xl shadow-orange-500/20">
+                            <div class="w-full h-full bg-slate-900 rounded-[22px] flex flex-col items-center justify-center text-center p-4">
+                                <span class="text-5xl sm:text-6xl mb-2">🧆</span>
+                                <span class="font-black text-amber-400 text-sm">فلافل الأسطورة</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-8 text-center md:text-right">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/15 text-amber-300 text-xs font-bold mb-3">
+                            قصة القناة
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mb-4">
+                            محتوى عفوي يجمع بين الفائدة والترفيه
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed mb-6 text-sm sm:text-base">
+                            بدأت قناة <strong>فلافل الأسطورة</strong> بشغف مشاركة اللحظات الجميلة والهادفة مع المتابعين؛ بدءاً من نشر التلاوات القرآنية الهادئة مثل <em>سورة التكاثر</em>، مروراً بتجارب تصوير سطح المكتب ومشاركة اليوميات والمقالب الخفيفة مع الأصدقاء. دعمكم بالاشتراك والإعجاب هو الوقود الحقيقي لاستمرارنا!
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">
+                                <i class="fa-solid fa-book-quran text-amber-400 ml-1.5"></i>تلاوات قرآنية
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">
+                                <i class="fa-solid fa-desktop text-sky-400 ml-1.5"></i>شروحات وتجارب
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold border border-slate-700">
+                                <i class="fa-solid fa-face-laugh-beam text-emerald-400 ml-1.5"></i>يوميات وتحديات
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم اقتراحات المتابعين (مرتبط بـ Formspree) -->
+    <section id="suggest" class="py-14 sm:py-20 bg-slate-900/50 border-t border-slate-800/70">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8">
+                <span class="text-amber-400 font-bold text-sm">شاركنا رأيك</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">اقترح فكرة الفيديو القادم! 💡</h2>
+                <p class="text-slate-400 text-sm mt-2">هل تود سماع سورة معينة أو مشاهدة تحدٍّ جديد؟ اكتب اقتراحك وسيصل مباشرة لصاحب القناة.</p>
+            </div>
+
+            <form id="suggestionForm" action="https://formspree.io/f/mnpvpzej" method="POST" class="glass-card p-6 sm:p-8 rounded-3xl space-y-5">
+                <input type="hidden" name="_subject" value="اقتراح جديد لقناة فلافل الأسطورة">
+                <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="fan-name" class="block text-sm font-bold text-slate-300 mb-2">اسمك أو لقبك *</label>
+                        <input type="text" id="fan-name" name="name" required placeholder="مثال: أحمد الأسطورة"
+                               class="w-full bg-slate-950/70 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors">
+                    </div>
+                    <div>
+                        <label for="fan-email" class="block text-sm font-bold text-slate-300 mb-2">بريدك الإلكتروني (اختياري)</label>
+                        <input type="email" id="fan-email" name="email" placeholder="example@email.com"
+                               class="w-full bg-slate-950/70 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors text-left" dir="ltr">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="video-category" class="block text-sm font-bold text-slate-300 mb-2">نوع المحتوى المطلوب</label>
+                    <select id="video-category" name="category"
+                            class="w-full bg-slate-950/70 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors">
+                        <option value="تلاوة قرآن كريم">تلاوة قرآن كريم</option>
+                        <option value="فيديو ألعاب وتحديات">فيديو ألعاب وتحديات</option>
+                        <option value="تصوير شاشة وشروحات">تصوير شاشة وشروحات</option>
+                        <option value="مقلب أو يوميات">مقلب أو يوميات</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="fan-idea" class="block text-sm font-bold text-slate-300 mb-2">تفاصيل الاقتراح *</label>
+                    <textarea id="fan-idea" name="message" rows="3" required placeholder="اكتب فكرتك الرائعة هنا..."
+                              class="w-full bg-slate-950/70 border border-slate-700 focus:border-amber-500 rounded-xl px-4 py-3 text-white text-sm outline-none transition-colors"></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn"
+                        class="w-full bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black py-3.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all active:scale-95 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i id="submitIcon" class="fa-solid fa-paper-plane"></i>
+                    <span id="submitText">إرسال الاقتراح إلى القناة</span>
+                </button>
+
+                <!-- صندوق رسائل الحالة -->
+                <div id="form-feedback" class="hidden p-4 rounded-xl text-sm font-bold text-center"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="py-10 border-t border-slate-800/80 text-center text-slate-400 text-sm pb-20 sm:pb-12">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🧆</span>
+                <span class="font-bold text-slate-200">فلافل الأسطورة</span>
+                <span>© <span id="current-year"></span> جميع الحقوق محفوظة</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://www.youtube.com/results?search_query=%D9%81%D9%84%D8%A7%D9%81%D9%84+%D8%A7%D9%84%D8%A7%D8%B3%D8%B7%D9%88%D8%B1%D8%A9" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">
+                    <i class="fa-brands fa-youtube text-lg ml-1"></i> يوتيوب
+                </a>
+                <button type="button" onclick="copySiteLink()" class="hover:text-amber-400 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-share-nodes ml-1"></i> مشاركة الموقع
+                </button>
+                <span class="text-slate-500">|</span>
+                <span class="inline-flex items-center gap-1.5 text-amber-400/90 font-bold">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                    <span>مصنوع بالذكاء الاصطناعي</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- شارة ثابتة في الزاوية السفلية: مصنوع بالذكاء الاصطناعي -->
+    <div class="fixed bottom-4 left-4 z-40 pointer-events-none select-none">
+        <div class="glass-card border border-amber-500/35 px-3.5 py-2 rounded-full shadow-xl shadow-black/40 flex items-center gap-2 text-xs font-extrabold text-amber-300">
+            <i class="fa-solid fa-robot text-amber-400"></i>
+            <span>مصنوع بالذكاء الاصطناعي</span>
+        </div>
+    </div>
+
+    <!-- إشعار نسخ الرابط -->
+    <div id="toast" class="fixed bottom-16 right-5 z-50 hidden bg-slate-800 border border-amber-500/40 text-white px-5 py-3 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span>تم نسخ رابط الموقع لمشاركته مع أصدقائك!</span>
+    </div>
+
+    <!-- كود الجافاسكربت -->
+    <script>
+        // تحديث السنة تلقائياً
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // جلب وتحديث عداد الزوار الحقيقي للموقع تلقائياً
+        async function updateVisitorCounter() {
+            const counterEl = document.getElementById('live-visitors-count');
+            try {
+                const res = await fetch('https://api.counterapi.dev/v1/falafel-alostora-yt/visits/up');
+                if (!res.ok) throw new Error('API Error');
+                const data = await res.json();
+                if (data && typeof data.count === 'number') {
+                    counterEl.textContent = data.count.toLocaleString('ar-EG');
+                } else {
+                    counterEl.textContent = '1';
+                }
+            } catch (err) {
+                let localVisits = parseInt(localStorage.getItem('falafel_visits') || '0', 10) + 1;
+                localStorage.setItem('falafel_visits', localVisits);
+                counterEl.textContent = localVisits.toLocaleString('ar-EG');
+            }
+        }
+        updateVisitorCounter();
+
+        // قائمة الفيديوهات الخاصة بقناة فلافل الأسطورة
+        const channelVideos = [
+            {
+                id: '1WUzcngGg8A',
+                title: 'سورة التكاثر بصوت جميل',
+                description: 'تلاوة عطرة ومريحة للقلب لسورة التكاثر بصوت جميل ومؤثر.',
+                views: '3,325 مشاهدة',
+                likes: '185',
+                duration: '0:42',
+                tag: 'تلاوة قرآنية',
+                url: 'https://www.youtube.com/watch?v=1WUzcngGg8A'
+            },
+            {
+                id: 'Q0fEcYH9yhM',
+                title: 'روحوا لصحراوي قولوا تابع فلافل الأسطورة',
+                description: 'مقطع قصير وممتع لدعم القناة والتفاعل مع المتابعين.',
+                views: '317 مشاهدة',
+                likes: '9',
+                duration: '0:09',
+                tag: 'تفاعل',
+                url: 'https://www.youtube.com/watch?v=Q0fEcYH9yhM'
+            },
+            {
+                id: 'qKNY2so1CWQ',
+                title: 'واو - أول مرة أصور سطح المكتب',
+                description: 'تجربة جديدة ومميزة لتصوير شاشة سطح المكتب لأول مرة على القناة.',
+                views: '24 مشاهدة',
+                likes: '3',
+                duration: '0:26',
+                tag: 'تجربة جديدة',
+                url: 'https://www.youtube.com/watch?v=qKNY2so1CWQ'
+            }
+        ];
+
+        let currentVideoId = channelVideos[0].id;
+
+        // دالة تشغيل الفيديو داخل المشغل المدمج في الصفحة
+        function playVideoInline(videoId, scrollToPlayer = true) {
+            const video = channelVideos.find(v => v.id === videoId);
+            if (!video) return;
+
+            currentVideoId = videoId;
+
+            const iframe = document.getElementById('inlineYoutubeFrame');
+            const titleEl = document.getElementById('active-video-title');
+            const descEl = document.getElementById('active-video-desc');
+            const viewsEl = document.getElementById('active-video-views');
+            const likesEl = document.getElementById('active-video-likes');
+            const ytLinkEl = document.getElementById('active-video-yt-link');
+
+            iframe.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1`;
+            titleEl.textContent = video.title;
+            descEl.textContent = video.description;
+            viewsEl.innerHTML = `<i class="fa-solid fa-eye text-amber-400 ml-1"></i> ${video.views}`;
+            likesEl.innerHTML = `<i class="fa-solid fa-thumbs-up text-emerald-400 ml-1"></i> ${video.likes}`;
+            ytLinkEl.href = video.url;
+
+            if (typeof gtag === 'function') {
+                gtag('event', 'play_video', {
+                    'video_id': video.id,
+                    'video_title': video.title
+                });
+            }
+
+            renderVideos();
+
+            if (scrollToPlayer) {
+                document.getElementById('inline-player-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // عرض بطاقات الفيديوهات في الشبكة
+        function renderVideos() {
+            const grid = document.getElementById('videos-grid');
+            grid.innerHTML = channelVideos.map(video => {
+                const isActive = video.id === currentVideoId;
+                return `
+                <article class="video-card glass-card rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 ${isActive ? 'ring-2 ring-amber-400 shadow-xl shadow-amber-500/15' : 'hover:border-amber-500/40 hover:-translate-y-1'}">
+                    <div>
+                        <div class="relative aspect-video bg-slate-950 overflow-hidden cursor-pointer" onclick="playVideoInline('${video.id}', true)">
+                            <img src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg"
+                                 onerror="this.src='https://placehold.co/640x360/1e293b/f59e0b?text=%D9%81%D9%84%D8%A7%D9%81%D9%84+%D8%A7%D9%84%D8%A7%D8%B3%D8%B7%D9%88%D8%B1%D8%A9'"
+                                 alt="${video.title}"
+                                 class="thumb-img w-full h-full object-cover transition-transform duration-500">
+                            
+                            <span class="absolute top-3 right-3 bg-slate-950/85 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-500/20">
+                                ${isActive ? '▶ قيد التشغيل الآن' : video.tag}
+                            </span>
+
+                            <span class="absolute bottom-2.5 left-2.5 bg-black/85 text-white text-xs font-bold px-2 py-0.5 rounded-md">
+                                ${video.duration}
+                            </span>
+
+                            <div class="play-overlay absolute inset-0 bg-slate-950/50 opacity-0 scale-95 transition-all duration-300 flex items-center justify-center">
+                                <div class="w-14 h-14 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xl shadow-xl">
+                                    <i class="fa-solid fa-play mr-[-2px]"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-white mb-2 line-clamp-1 cursor-pointer hover:text-amber-400 transition-colors" onclick="playVideoInline('${video.id}', true)">
+                                ${video.title}
+                            </h3>
+                            <p class="text-slate-400 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2">
+                                ${video.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                        <div class="flex items-center gap-3 font-semibold">
+                            <span><i class="fa-solid fa-eye text-amber-400 ml-1"></i>${video.views}</span>
+                            <span><i class="fa-solid fa-thumbs-up text-emerald-400 ml-1"></i>${video.likes}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="playVideoInline('${video.id}', true)"
+                                    class="${isActive ? 'bg-amber-500 text-slate-950' : 'bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-slate-950'} font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+                                ${isActive ? 'يعمل الآن' : 'تشغيل هنا'}
+                            </button>
+                            <a href="${video.url}" target="_blank" rel="noopener noreferrer" title="فتح في يوتيوب"
+                               class="bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white px-2.5 py-1.5 rounded-lg transition-colors">
+                                <i class="fa-brands fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `}).join('');
+        }
+
+        // نسخ رابط الموقع
+        function copySiteLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // معالجة إرسال نموذج الاقتراحات عبر Formspree
+        const suggestionForm = document.getElementById('suggestionForm');
+        const feedback = document.getElementById('form-feedback');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitIcon = document.getElementById('submitIcon');
+
+        function showFeedback(type, message) {
+            feedback.classList.remove('hidden', 'bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300', 'bg-red-500/15', 'border-red-500/30', 'text-red-300');
+            if (type === 'success') {
+                feedback.classList.add('bg-emerald-500/15', 'border', 'border-emerald-500/30', 'text-emerald-300');
+            } else {
+                feedback.classList.add('bg-red-500/15', 'border', 'border-red-500/30', 'text-red-300');
+            }
+            feedback.innerHTML = message;
+        }
+
+        suggestionForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const actionUrl = suggestionForm.getAttribute('action');
+
+            submitBtn.disabled = true;
+            submitIcon.className = 'fa-solid fa-spinner fa-spin';
+            submitText.textContent = 'جاري إرسال اقتراحك...';
+
+            try {
+                const formData = new FormData(suggestionForm);
+                const response = await fetch(actionUrl, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'submit_suggestion', {
+                            'category': document.getElementById('video-category').value
+                        });
+                    }
+
+                    showFeedback(
+                        'success',
+                        '<i class="fa-solid fa-circle-check ml-1"></i> تم إرسال اقتراحك بنجاح إلى بريد قناة فلافل الأسطورة! شكراً لمشاركتك.'
+                    );
+                    suggestionForm.reset();
+                } else {
+                    const data = await response.json();
+                    const errorMsg = data.errors ? data.errors.map(err => err.message).join('، ') : 'حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.';
+                    showFeedback('error', `<i class="fa-solid fa-triangle-exclamation ml-1"></i> ${errorMsg}`);
+                }
+            } catch (error) {
+                showFeedback(
+                    'error',
+                    '<i class="fa-solid fa-wifi ml-1"></i> تعذر الاتصال بالخادم، تأكد من اتصالك بالإنترنت وحاول مجدداً.'
+                );
+            } finally {
+                submitBtn.disabled = false;
+                submitIcon.className = 'fa-solid fa-paper-plane';
+                submitText.textContent = 'إرسال الاقتراح إلى القناة';
+            }
+        });
+
+        // تشغيل الدوال عند تحميل الصفحة
+        renderVideos();
+    </script>
+</body>
+</html>
