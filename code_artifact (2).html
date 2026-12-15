@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>خدعة أو حقيقة؟ | لعبة الأسئلة والخداع الجماعية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070912',
+            surface: '#0E1324',
+            surfaceAlt: '#151D36',
+            stroke: '#233056',
+            neonViolet: '#8B5CF6',
+            neonCyan: '#06B6D4',
+            neonGold: '#FBBF24',
+            neonMint: '#10B981',
+            neonRose: '#F43F5E'
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* خلفية متدرجة داكنة تمنح عمقاً بصرياً للبطاقات */
+    body {
+      background-color: #070912;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.18) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.1) 0%, transparent 45%);
+      color: #F8FAFC;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(155deg, rgba(20, 27, 49, 0.88), rgba(10, 14, 27, 0.96));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .surface-tile {
+      background: rgba(8, 12, 24, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .game-btn {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .game-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(14, 19, 36, 0.4); }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-neonViolet selection:text-white">
+
+  <!-- حاوية التنبيهات المنبثقة -->
+  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none space-y-2"></div>
+
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
+
+    <!-- الشريط العلوي للغرفة والرابط المباشر -->
+    <header class="glass-panel rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-neonViolet via-purple-600 to-neonCyan flex items-center justify-center text-2xl sm:text-3xl shadow-lg shadow-neonViolet/30 shrink-0">
+          🎭
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-black text-white">خدعة أو حقيقة؟</h1>
+            <span id="headerRoomBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono font-extrabold bg-neonViolet/20 text-purple-200 border border-neonViolet/40">
+              #ROOM-101
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400">أنشئ غرفة، اختر المواضيع مع 5 مختارين عشوائيين، اكتب كذبة مقنعة، واجمع أعلى النقاط</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="surface-tile rounded-2xl px-3 py-2 text-center min-w-[78px]">
+          <div class="text-[10px] text-slate-400 font-bold">السؤال</div>
+          <div id="hudQuestionCounter" class="text-sm font-mono font-black text-neonCyan">0/20</div>
+        </div>
+        <div class="surface-tile rounded-2xl px-3 py-2 text-center min-w-[82px]">
+          <div class="text-[10px] text-slate-400 font-bold">نقاطك</div>
+          <div id="hudMyScore" class="text-sm font-mono font-black text-neonGold">0</div>
+        </div>
+        <div class="surface-tile rounded-2xl px-3 py-2 text-center min-w-[76px]">
+          <div class="text-[10px] text-slate-400 font-bold">السلسلة</div>
+          <div id="hudStreak" class="text-sm font-mono font-black text-neonMint">0🔥</div>
+        </div>
+        <button id="copyRoomLinkTopBtn" type="button"
+          class="game-btn px-3.5 py-2.5 rounded-2xl bg-neonCyan/15 hover:bg-neonCyan/25 border border-neonCyan/40 text-cyan-200 font-extrabold text-xs cursor-pointer flex items-center gap-1.5">
+          <span>🔗</span>
+          <span>نسخ رابط الغرفة</span>
+        </button>
+        <button id="simulateJoinerBtn" type="button"
+          class="game-btn px-3.5 py-2.5 rounded-2xl bg-neonMint/15 hover:bg-neonMint/25 border border-neonMint/40 text-emerald-200 font-extrabold text-xs cursor-pointer flex items-center gap-1.5">
+          <span>👥</span>
+          <span>انضمام لاعب</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- شريط عرض رابط الغرفة المباشر واختبار الانضمام -->
+    <div class="surface-tile rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-slate-400 font-bold shrink-0">رابط الغرفة:</span>
+        <input id="roomShareUrlDisplay" type="text" readonly
+          class="w-full bg-transparent text-cyan-200 font-mono text-[11px] sm:text-xs focus:outline-none truncate" />
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <span id="roomGuestsBadge" class="text-emerald-300 font-extrabold">اللاعبون المتصلون: 1</span>
+        <button id="openRoomInNewTabBtn" type="button"
+          class="text-neonGold hover:underline font-extrabold cursor-pointer">
+          فتح الرابط ↗
+        </button>
+      </div>
+    </div>
+
+    <!-- الشاشة 1: إنشاء الغرفة وتحديد عدد الأسئلة (الافتراضي 20) -->
+    <section id="screenCreate" class="glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-neonViolet/15 border border-neonViolet/35 text-purple-200 text-xs font-extrabold mb-1">
+            الخطوة 1 • إعداد الغرفة
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-white">إنشاء غرفة لعب جديدة</h2>
+          <p class="text-xs sm:text-sm text-slate-400">اختر اسم الغرفة وعدد الأسئلة الكلي للمباراة (الافتراضي 20 سؤالاً)</p>
+        </div>
+
+        <button id="copyRoomLinkLobbyBtn" type="button"
+          class="game-btn self-start sm:self-auto px-4 py-2.5 rounded-2xl surface-tile hover:border-neonCyan text-cyan-200 text-xs font-extrabold cursor-pointer flex items-center gap-2">
+          <span>📋</span>
+          <span>نسخ رابط الدعوة المباشر</span>
+        </button>
+      </div>
+
+      <form id="createRoomForm" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="space-y-1.5">
+            <label for="hostNameInput" class="block text-xs font-extrabold text-slate-200">اسمك في الغرفة</label>
+            <input id="hostNameInput" type="text" required value="أنت (صاحب الغرفة)"
+              class="w-full surface-tile text-white text-sm px-4 py-3 rounded-2xl focus:outline-none focus:border-neonViolet" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="roomTitleInput" class="block text-xs font-extrabold text-slate-200">عنوان الغرفة</label>
+            <input id="roomTitleInput" type="text" required value="ديوانية التحدي والذكاء"
+              class="w-full surface-tile text-white text-sm px-4 py-3 rounded-2xl focus:outline-none focus:border-neonViolet" />
+          </div>
+        </div>
+
+        <!-- اختيار عدد الأسئلة -->
+        <div class="surface-tile rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">عدد أسئلة المباراة</h3>
+              <p class="text-xs text-slate-400">يتم تتويج صاحب أعلى مجموع نقاط بعد انتهاء كل الأسئلة</p>
+            </div>
+            <span id="selectedQuestionsBadge" class="px-3 py-1 rounded-xl bg-neonGold/15 border border-neonGold/40 text-neonGold font-mono font-black text-sm">
+              20 سؤالاً
+            </span>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" data-qcount="5" class="qcount-preset game-btn px-4 py-2 rounded-xl surface-tile text-slate-200 text-xs font-extrabold cursor-pointer">5 أسئلة</button>
+            <button type="button" data-qcount="10" class="qcount-preset game-btn px-4 py-2 rounded-xl surface-tile text-slate-200 text-xs font-extrabold cursor-pointer">10 أسئلة</button>
+            <button type="button" data-qcount="15" class="qcount-preset game-btn px-4 py-2 rounded-xl surface-tile text-slate-200 text-xs font-extrabold cursor-pointer">15 سؤالاً</button>
+            <button type="button" data-qcount="20" class="qcount-preset game-btn px-4 py-2 rounded-xl bg-neonViolet text-white text-xs font-black cursor-pointer">20 سؤالاً (افتراضي)</button>
+            <button type="button" data-qcount="30" class="qcount-preset game-btn px-4 py-2 rounded-xl surface-tile text-slate-200 text-xs font-extrabold cursor-pointer">30 سؤالاً</button>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <label for="customQuestionsInput" class="text-xs font-bold text-slate-300 shrink-0">أو اكتب عدداً مخصصاً (1 - 50):</label>
+            <input id="customQuestionsInput" type="number" min="1" max="50" value="20"
+              class="w-28 surface-tile text-white font-mono font-bold text-sm px-3 py-2 rounded-xl focus:outline-none focus:border-neonCyan" />
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit"
+            class="game-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neonViolet to-neonCyan text-white font-black text-sm sm:text-base shadow-lg shadow-neonViolet/30 cursor-pointer">
+            إنشاء الغرفة والانتقال للمواضيع ←
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- الشاشة 2: اختيار مواضيع صاحب الغرفة + 5 مختارين عشوائيين من الغرفة -->
+    <section id="screenTopics" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-neonCyan/15 border border-neonCyan/35 text-cyan-200 text-xs font-extrabold mb-1">
+            الخطوة 2 • مواضيع المباراة
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black text-white">مواضيع صاحب الغرفة و5 مختارين عشوائيين</h2>
+          <p class="text-xs sm:text-sm text-slate-400">اختر مواضيعك المفضلة، واعتمد اختيارات 5 أشخاص عشوائيين من الغرفة</p>
+        </div>
+
+        <button id="rerollRandomPickersBtn" type="button"
+          class="game-btn px-4 py-2.5 rounded-2xl surface-tile hover:border-neonGold text-neonGold text-xs font-extrabold cursor-pointer flex items-center gap-2 self-start sm:self-auto">
+          <span>🎲</span>
+          <span>إعادة قرعة الـ 5 عشوائياً</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- مواضيع صاحب الغرفة -->
+        <div class="lg:col-span-6 surface-tile rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-black text-white">مواضيع صاحب الغرفة</h3>
+            <span id="hostSelectedTopicsCount" class="text-xs font-mono font-extrabold text-neonViolet">3 مختار</span>
+          </div>
+          <div id="hostTopicsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 5 مواضيع يختارها 5 أشخاص عشوائيين من الغرفة -->
+        <div class="lg:col-span-6 surface-tile rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-black text-white">اختيارات 5 أشخاص عشوائيين من الغرفة</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-neonMint/15 text-neonMint text-[11px] font-extrabold">5 مختارين</span>
+          </div>
+          <div id="randomFiveTopicsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button id="backToCreateBtn" type="button"
+          class="game-btn px-5 py-3 rounded-2xl surface-tile text-slate-300 font-bold text-xs sm:text-sm cursor-pointer">
+          → العودة لإعداد الغرفة
+        </button>
+        <button id="startMatchBtn" type="button"
+          class="game-btn px-8 py-3.5 rounded-2xl bg-gradient-to-r from-neonMint to-neonCyan text-obsidian font-black text-sm sm:text-base shadow-lg shadow-neonMint/25 cursor-pointer">
+          بدء اللعبة الآن 🚀
+        </button>
+      </div>
+    </section>
+
+    <!-- الشاشة 3: اللعب المباشر (كتابة خدعة -> اختيار من 5 خيارات -> كشف النتائج والنقاط) -->
+    <section id="screenPlay" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-8 glass-panel rounded-3xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="questionTopicBadge" class="px-3 py-1 rounded-xl bg-neonViolet/20 text-purple-200 border border-neonViolet/40 text-xs font-extrabold">
+              الموضوع: علوم وفضاء
+            </span>
+            <span id="questionSourceTag" class="px-3 py-1 rounded-xl surface-tile text-slate-300 text-xs font-bold">
+              اختيار صاحب الغرفة
+            </span>
+          </div>
+          <span id="roundStageLabel" class="text-xs font-extrabold text-neonCyan">
+            الخطوة 1: اكتب إجابة خاطئة مقنعة
+          </span>
+        </div>
+
+        <div class="surface-tile rounded-2xl p-4 sm:p-6">
+          <p id="questionPromptText" class="text-base sm:text-xl font-black text-white leading-relaxed"></p>
+        </div>
+
+        <!-- المرحلة 1: كتابة إجابة خاطئة لخداع اللاعبين -->
+        <form id="submitLieForm" class="space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="lieAnswerInput" class="text-xs sm:text-sm font-extrabold text-slate-200">
+                اكتب إجابة خاطئة لكنها تبدو مقنعة لخداع اللاعبين:
+              </label>
+              <button id="quickFillLieBtn" type="button"
+                class="text-xs font-extrabold text-neonGold hover:underline cursor-pointer">
+                ✨ اقتراح خدعة سريعة
+              </button>
+            </div>
+            <input id="lieAnswerInput" type="text" required placeholder="مثال: اكتُشف عام 1969 في القطب الجنوبي..."
+              class="w-full surface-tile text-white text-sm px-4 py-3.5 rounded-2xl focus:outline-none focus:border-neonViolet" />
+          </div>
+
+          <button type="submit"
+            class="game-btn w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neonViolet to-neonCyan text-white font-black text-sm cursor-pointer">
+            إرسال الخدعة وعرض 5 خيارات ←
+          </button>
+        </form>
+
+        <!-- المرحلة 2: اختيار الإجابة الصحيحة من بين 5 خيارات -->
+        <div id="stepPickAnswer" class="hidden space-y-3.5">
+          <p class="text-xs sm:text-sm font-extrabold text-slate-300">
+            اختر الإجابة الصحيحة من بين 5 خيارات (تضم الإجابة الحقيقية + خدع لاعبين وروبوتات):
+          </p>
+          <div id="fiveChoicesGrid" class="space-y-2.5"></div>
+        </div>
+
+        <!-- المرحلة 3: كشف النتائج ورسالة "مبروك" و"لقد خدعت" -->
+        <div id="stepRoundReveal" class="hidden space-y-4">
+          <div id="roundVerdictBanner" class="p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div id="roundVerdictTitle" class="text-lg sm:text-xl font-black"></div>
+              <div id="roundVerdictSub" class="text-xs sm:text-sm text-slate-200 mt-0.5"></div>
+            </div>
+          </div>
+
+          <div id="fooledNoticeCard" class="hidden p-4 rounded-2xl bg-amber-400/15 border border-amber-300/45 text-amber-100">
+            <div class="font-black text-sm sm:text-base">🎭 لقد خدعت!</div>
+            <div id="fooledNoticeText" class="text-xs sm:text-sm mt-0.5"></div>
+          </div>
+
+          <div id="roundChoicesBreakdown" class="space-y-2"></div>
+
+          <div class="flex justify-end pt-2">
+            <button id="nextQuestionBtn" type="button"
+              class="game-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neonMint to-neonCyan text-obsidian font-black text-sm cursor-pointer">
+              السؤال التالي ←
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- لوحة ترتيب النقاط المباشرة -->
+      <aside class="lg:col-span-4 glass-panel rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <h3 class="text-base font-black text-white">ترتيب النقاط المباشر</h3>
+          <span class="text-xs text-slate-400 font-bold">تحديث فوري</span>
+        </div>
+        <div id="liveLeaderboardList" class="space-y-2.5"></div>
+      </aside>
+    </section>
+
+    <!-- الشاشة 4: الترتيب النهائي والنتائج -->
+    <section id="screenResults" class="hidden glass-panel rounded-3xl p-5 sm:p-8 space-y-6">
+      <div class="text-center space-y-2 border-b border-white/10 pb-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-neonGold/15 border border-neonGold/40 text-neonGold text-xs font-black">
+          النتيجة النهائية للمباراة
+        </span>
+        <h2 id="finalWinnerBanner" class="text-xl sm:text-3xl font-black text-white"></h2>
+        <p class="text-xs sm:text-sm text-slate-400">تم احتساب جميع النقاط ومكافآت السلاسل والخداع</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 text-center">
+        <div class="surface-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">إجابات صحيحة</div>
+          <div id="finalCorrectCount" class="text-lg sm:text-2xl font-mono font-black text-neonMint mt-1">0/20</div>
+        </div>
+        <div class="surface-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">ضحايا خداعك</div>
+          <div id="finalFooledCount" class="text-lg sm:text-2xl font-mono font-black text-neonGold mt-1">0</div>
+        </div>
+        <div class="surface-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-slate-400 font-bold">أعلى سلسلة</div>
+          <div id="finalBestStreak" class="text-lg sm:text-2xl font-mono font-black text-neonCyan mt-1">0🔥</div>
+        </div>
+      </div>
+
+      <div id="finalLeaderboardList" class="space-y-2.5"></div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button id="playAgainBtn" type="button"
+          class="game-btn px-7 py-3.5 rounded-2xl bg-gradient-to-r from-neonMint to-neonCyan text-obsidian font-black text-sm cursor-pointer">
+          🔄 لعب مباراة جديدة بنفس الإعدادات
+        </button>
+        <button id="backToLobbyBtn" type="button"
+          class="game-btn px-6 py-3.5 rounded-2xl surface-tile text-white font-extrabold text-sm cursor-pointer">
+          🏠 العودة لإنشاء غرفة جديدة
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialRoomCode = (urlParams.get('room') || ('ROOM-' + Math.floor(100 + Math.random() * 899))).trim();
+    const invitedByLink = urlParams.has('room');
+
+    const TOPICS_CATALOG = [
+      { id: 'science', name: 'علوم وفضاء', icon: '🚀' },
+      { id: 'history', name: 'تاريخ وحضارات', icon: '🏛️' },
+      { id: 'tech', name: 'تقنية وذكاء اصطناعي', icon: '🤖' },
+      { id: 'geography', name: 'جغرافيا وعواصم', icon: '🌍' },
+      { id: 'sports', name: 'رياضة وبطولات', icon: '⚽' },
+      { id: 'cinema', name: 'سينما وفنون', icon: '🎬' }
+    ];
+
+    const ROOM_PLAYERS_POOL = [
+      { name: 'سارة المنصور', isBot: false },
+      { name: 'طارق العتيبي', isBot: false },
+      { name: 'نورا الحسن', isBot: false },
+      { name: 'عمر الدليمي', isBot: false },
+      { name: 'ليلى الكندري', isBot: false },
+      { name: 'مروان الشامسي', isBot: false },
+      { name: 'روبوت_ساهر', isBot: true },
+      { name: 'روبوت_نجم', isBot: true }
+    ];
+
+    const QUESTIONS_BANK = {
+      science: [
+        { q: 'ما الكوكب المعروف بالكوكب الأحمر في مجموعتنا الشمسية؟', correct: 'المريخ', bots: ['زحل', 'عطارد', 'نبتون', 'الزهرة'] },
+        { q: 'ما العنصر الكيميائي الذي يرمز له بالرمز Au؟', correct: 'الذهب', bots: ['الفضة', 'الألمنيوم', 'الأرجون', 'النحاس'] },
+        { q: 'كم يبلغ عدد عظام جسم الإنسان البالغ في الوضع الطبيعي؟', correct: '206 عظمة', bots: ['184 عظمة', '242 عظمة', '195 عظمة', '220 عظمة'] }
+      ],
+      history: [
+        { q: 'في أي مدينة تأسس بيت الحكمة الشهير في العصر العباسي؟', correct: 'بغداد', bots: ['دمشق', 'قرطبة', 'سمرقند', 'القيروان'] },
+        { q: 'من هو الرحالة العربي الذي لقب بشيخ الرحالة؟', correct: 'ابن بطوطة', bots: ['الإدريسي', 'ابن جبير', 'المقدسي', 'ابن فضلان'] }
+      ],
+      tech: [
+        { q: 'ماذا تعني اختصاراً عبارة HTTP في شبكات الويب؟', correct: 'بروتوكول نقل النص التشعبي', bots: ['مسار الملفات الآمن', 'نظام ترجمة العناوين', 'قاعدة البيانات المركزية', 'مترجم الشفرات الثنائية'] },
+        { q: 'ما لغة البرمجة التي تُشغّل التفاعل المباشر في متصفحات الويب؟', correct: 'جافا سكريبت', bots: ['فورتران', 'كوبول', 'أسمبلي', 'باسكال'] }
+      ],
+      geography: [
+        { q: 'ما هي عاصمة أستراليا؟', correct: 'كانبرا', bots: ['سيدني', 'ملبورن', 'بيرث', 'بريزبن'] },
+        { q: 'ما أطول نهر في قارة أفريقيا؟', correct: 'نهر النيل', bots: ['نهر الكونغو', 'نهر النيجر', 'نهر زمبيزي', 'نهر أورانج'] }
+      ],
+      sports: [
+        { q: 'كم عدد اللاعبين الأساسيين في فريق كرة القدم داخل الملعب لكل جهة؟', correct: '11 لاعباً', bots: ['10 لاعبين', '12 لاعباً', '9 لاعبين', '8 لاعبين'] },
+        { q: 'في أي رياضة يُستخدم مصطلح "إيس" للإرسال الساحق المباشر؟', correct: 'التنس', bots: ['السباحة', 'المبارزة', 'الرماية', 'الجمباز'] }
+      ],
+      cinema: [
+        { q: 'ما هو الفن الذي يجمع بين التمثيل والموسيقى والتصوير لسرد قصة بصرية؟', correct: 'السينما', bots: ['الخط العربي', 'النحت المعماري', 'الخزف اليدوي', 'الفسيفساء'] }
+      ]
+    };
+
+    const QUICK_LIE_SUGGESTIONS = [
+      'أثبتت دراسة حديثة في سويسرا عكس ذلك تماماً',
+      'كان هذا الرقم صحيحاً فقط قبل عام 1990',
+      'يحدث هذا الاستثناء في المناطق القطبية فقط',
+      'نسبته لا تتجاوز 12% في معظم الحالات'
+    ];
+
+    const state = {
+      roomCode: initialRoomCode,
+      hostName: 'أنت (صاحب الغرفة)',
+      roomTitle: 'ديوانية التحدي والذكاء',
+      questionsCount: 20,
+      hostTopicIds: ['science', 'history', 'tech'],
+      randomFiveAssignments: [],
+      players: [],
+      deck: [],
+      qIndex: 0,
+      stage: 'write',
+      myLieText: '',
+      currentChoices: [],
+      pickedChoiceId: null,
+      streak: 0,
+      bestStreak: 0,
+      correctAnswersCount: 0,
+      totalFooledCount: 0,
+      connectedGuests: []
+    };
+
+    let audioCtx = null;
+
+    function getShareableRoomUrl() {
+      const baseHref = (window.location.href || '').split('#')[0].split('?')[0];
+      if (!baseHref || baseHref === 'about:blank' || baseHref === 'null') {
+        return `https://game.local/?room=${encodeURIComponent(state.roomCode)}`;
+      }
+      return `${baseHref}?room=${encodeURIComponent(state.roomCode)}`;
+    }
+
+    function syncRoomLinkBar() {
+      const url = getShareableRoomUrl();
+      const inputEl = document.getElementById('roomShareUrlDisplay');
+      if (inputEl) inputEl.value = url;
+
+      const totalConnected = 1 + state.connectedGuests.length;
+      const guestsEl = document.getElementById('roomGuestsBadge');
+      if (guestsEl) guestsEl.textContent = `اللاعبون المتصلون: ${totalConnected}`;
+    }
+
+    function addGuestToRoom(guestName) {
+      const cleanName = (guestName || '').trim() || ('لاعب_' + Math.floor(10 + Math.random() * 89));
+      if (state.connectedGuests.includes(cleanName)) return;
+      state.connectedGuests.push(cleanName);
+      syncRoomLinkBar();
+      showToast(`انضم «${cleanName}» إلى الغرفة #${state.roomCode} 👋`, 'emerald');
+    }
+
+    function showToast(message, tone = 'violet') {
+      const container = document.getElementById('toastContainer');
+      const card = document.createElement('div');
+      const toneMap = {
+        violet: 'border-neonViolet text-white',
+        cyan: 'border-neonCyan text-cyan-100',
+        emerald: 'border-neonMint text-emerald-100',
+        rose: 'border-neonRose text-rose-100'
+      };
+      card.className = `glass-panel border ${toneMap[tone] || toneMap.violet} px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold text-center transition-all duration-300`;
+      card.textContent = message;
+      container.appendChild(card);
+
+      setTimeout(() => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(-8px)';
+        setTimeout(() => card.remove(), 300);
+      }, 2800);
+    }
+
+    function shuffleArray(list) {
+      const arr = [...list];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function playResultTone(isWin) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isWin ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isWin ? 523.25 : 240, now);
+        if (isWin) {
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+        }
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      } catch (e) {}
+    }
+
+    function setScreen(screenId) {
+      ['screenCreate', 'screenTopics', 'screenPlay', 'screenResults'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+    }
+
+    function setQuestionsCount(val) {
+      const num = Math.max(1, Math.min(50, parseInt(val, 10) || 20));
+      state.questionsCount = num;
+      document.getElementById('customQuestionsInput').value = num;
+      document.getElementById('selectedQuestionsBadge').textContent = `${num} ${num === 1 ? 'سؤال' : 'سؤالاً'}`;
+
+      document.querySelectorAll('.qcount-preset').forEach(btn => {
+        const active = parseInt(btn.dataset.qcount, 10) === num;
+        btn.className = active
+          ? 'qcount-preset game-btn px-4 py-2 rounded-xl bg-neonViolet text-white text-xs font-black cursor-pointer'
+          : 'qcount-preset game-btn px-4 py-2 rounded-xl surface-tile text-slate-200 text-xs font-extrabold cursor-pointer';
+      });
+      updateHud();
+    }
+
+    function updateHud() {
+      document.getElementById('headerRoomBadge').textContent = `#${state.roomCode}`;
+      const shownIndex = state.deck.length ? Math.min(state.qIndex + 1, state.deck.length) : 0;
+      document.getElementById('hudQuestionCounter').textContent = `${shownIndex}/${state.questionsCount}`;
+      const me = state.players.find(p => p.isMe);
+      document.getElementById('hudMyScore').textContent = me ? me.score : 0;
+      document.getElementById('hudStreak').textContent = `${state.streak}🔥`;
+    }
+
+    function renderLeaderboard() {
+      const listEl = document.getElementById('liveLeaderboardList');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      sorted.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 text-xs ${
+          p.isMe
+            ? 'bg-neonViolet/20 border-neonViolet text-white'
+            : 'surface-tile text-slate-200'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-white/10 font-mono font-black flex items-center justify-center">${idx + 1}</span>
+            <div>
+              <div class="font-extrabold">${p.name} ${p.isMe ? '(أنت)' : (p.isBot ? '🤖' : '👤')}</div>
+              <div class="text-[10px] text-slate-400">${p.isBot ? 'مشارك آلي' : 'لاعب بالغرفة'}</div>
+            </div>
+          </div>
+          <span class="font-mono font-black text-neonGold text-sm">${p.score}</span>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll('.qcount-preset').forEach(btn => {
+      btn.addEventListener('click', () => setQuestionsCount(btn.dataset.qcount));
+    });
+
+    document.getElementById('customQuestionsInput').addEventListener('input', (e) => {
+      setQuestionsCount(e.target.value);
+    });
+
+    document.getElementById('backToCreateBtn').addEventListener('click', () => {
+      setScreen('screenCreate');
+    });
+
+    document.getElementById('createRoomForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.hostName = document.getElementById('hostNameInput').value.trim() || 'أنت (صاحب الغرفة)';
+      state.roomTitle = document.getElementById('roomTitleInput').value.trim() || 'ديوانية التحدي والذكاء';
+      setQuestionsCount(document.getElementById('customQuestionsInput').value);
+
+      if (!state.hostTopicIds.length) {
+        state.hostTopicIds = ['science', 'history', 'tech'];
+      }
+      rollRandomFivePickers();
+      renderTopicsScreen();
+      setScreen('screenTopics');
+    });
+
+    function rollRandomFivePickers() {
+      const pickedPeople = shuffleArray(ROOM_PLAYERS_POOL).slice(0, 5);
+      const shuffledTopics = shuffleArray(TOPICS_CATALOG);
+      state.randomFiveAssignments = pickedPeople.map((person, idx) => {
+        const topic = shuffledTopics[idx % shuffledTopics.length];
+        return {
+          playerName: person.name,
+          isBot: person.isBot,
+          topicId: topic.id,
+          topicName: topic.name,
+          icon: topic.icon
+        };
+      });
+    }
+
+    function renderTopicsScreen() {
+      const hostGrid = document.getElementById('hostTopicsGrid');
+      hostGrid.innerHTML = '';
+
+      TOPICS_CATALOG.forEach(topic => {
+        const active = state.hostTopicIds.includes(topic.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-3 rounded-2xl border text-right transition cursor-pointer flex items-center gap-2 ${
+          active
+            ? 'bg-neonViolet/20 border-neonViolet text-white'
+            : 'surface-tile text-slate-300 hover:border-stroke'
+        }`;
+        btn.innerHTML = `<span class="text-lg">${topic.icon}</span><span class="text-xs font-extrabold">${topic.name}</span>`;
+        btn.addEventListener('click', () => {
+          if (state.hostTopicIds.includes(topic.id)) {
+            if (state.hostTopicIds.length > 1) {
+              state.hostTopicIds = state.hostTopicIds.filter(id => id !== topic.id);
+            } else {
+              showToast('يجب بقاء موضوع واحد على الأقل لصاحب الغرفة', 'rose');
+            }
+          } else {
+            state.hostTopicIds.push(topic.id);
+          }
+          renderTopicsScreen();
+        });
+        hostGrid.appendChild(btn);
+      });
+
+      document.getElementById('hostSelectedTopicsCount').textContent = `${state.hostTopicIds.length} مختار`;
+
+      const randomList = document.getElementById('randomFiveTopicsList');
+      randomList.innerHTML = '';
+      state.randomFiveAssignments.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'surface-tile rounded-2xl p-3 flex items-center justify-between gap-2 text-xs';
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-lg bg-neonCyan/20 text-neonCyan font-mono font-black flex items-center justify-center">${index + 1}</span>
+            <div>
+              <div class="font-extrabold text-white">${item.playerName} ${item.isBot ? '🤖' : '👤'}</div>
+              <div class="text-[11px] text-slate-400">اختار موضوعاً عشوائياً</div>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded-xl bg-white/10 font-extrabold text-neonGold">${item.icon} ${item.topicName}</span>
+        `;
+        randomList.appendChild(row);
+      });
+    }
+
+    document.getElementById('rerollRandomPickersBtn').addEventListener('click', () => {
+      rollRandomFivePickers();
+      renderTopicsScreen();
+      showToast('تم إجراء قرعة جديدة لـ 5 مختارين عشوائيين 🎲', 'cyan');
+    });
+
+    function buildQuestionsDeck(totalCount) {
+      const randomTopicIds = state.randomFiveAssignments.map(a => a.topicId);
+      const combinedTopicIds = Array.from(new Set([...state.hostTopicIds, ...randomTopicIds]));
+      const pool = [];
+
+      combinedTopicIds.forEach(tId => {
+        const topicMeta = TOPICS_CATALOG.find(t => t.id === tId) || { id: tId, name: 'عام', icon: '🎯' };
+        const fromHost = state.hostTopicIds.includes(tId);
+        const randomPicker = state.randomFiveAssignments.find(a => a.topicId === tId);
+        const bank = QUESTIONS_BANK[tId] || [];
+
+        bank.forEach(item => {
+          pool.push({
+            topicId: topicMeta.id,
+            topicName: `${topicMeta.icon} ${topicMeta.name}`,
+            sourceTag: fromHost && randomPicker
+              ? `صاحب الغرفة + ${randomPicker.playerName}`
+              : (fromHost ? 'اختيار صاحب الغرفة' : `اختيار عشوائي (${randomPicker ? randomPicker.playerName : 'مشارك'})`),
+            q: item.q,
+            correct: item.correct,
+            bots: item.bots
+          });
+        });
+      });
+
+      const fallbackPool = pool.length ? pool : Object.entries(QUESTIONS_BANK).flatMap(([tId, list]) => {
+        const meta = TOPICS_CATALOG.find(t => t.id === tId) || { name: 'عام', icon: '🎯' };
+        return list.map(item => ({
+          topicId: tId,
+          topicName: `${meta.icon} ${meta.name}`,
+          sourceTag: 'بنك الأسئلة',
+          q: item.q,
+          correct: item.correct,
+          bots: item.bots
+        }));
+      });
+
+      const deck = [];
+      for (let i = 0; i < totalCount; i++) {
+        const shuffled = shuffleArray(fallbackPool);
+        const picked = shuffled[i % shuffled.length];
+        deck.push({ ...picked });
+      }
+      return deck;
+    }
+
+    function startMatch() {
+      const decoys = shuffleArray(ROOM_PLAYERS_POOL).slice(0, 4);
+      state.players = [
+        { id: 'me', name: state.hostName, score: 0, isMe: true, isBot: false },
+        ...decoys.map((p, idx) => ({
+          id: 'p_' + idx,
+          name: p.name,
+          score: 0,
+          isMe: false,
+          isBot: p.isBot
+        }))
+      ];
+
+      state.deck = buildQuestionsDeck(state.questionsCount);
+      state.qIndex = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.correctAnswersCount = 0;
+      state.totalFooledCount = 0;
+
+      updateHud();
+      renderLeaderboard();
+      setScreen('screenPlay');
+      loadQuestionRound();
+    }
+
+    document.getElementById('startMatchBtn').addEventListener('click', startMatch);
+
+    function loadQuestionRound() {
+      const currentQ = state.deck[state.qIndex];
+      state.myLieText = '';
+      state.currentChoices = [];
+      state.pickedChoiceId = null;
+      state.stage = 'write';
+
+      updateHud();
+      renderLeaderboard();
+
+      document.getElementById('questionTopicBadge').textContent = `الموضوع: ${currentQ.topicName}`;
+      document.getElementById('questionSourceTag').textContent = currentQ.sourceTag;
+      document.getElementById('questionPromptText').textContent = currentQ.q;
+      document.getElementById('roundStageLabel').textContent = 'الخطوة 1: اكتب إجابة خاطئة مقنعة';
+
+      document.getElementById('lieAnswerInput').value = '';
+      document.getElementById('submitLieForm').classList.remove('hidden');
+      document.getElementById('stepPickAnswer').classList.add('hidden');
+      document.getElementById('stepRoundReveal').classList.add('hidden');
+      document.getElementById('lieAnswerInput').focus();
+    }
+
+    document.getElementById('quickFillLieBtn').addEventListener('click', () => {
+      const suggestion = QUICK_LIE_SUGGESTIONS[Math.floor(Math.random() * QUICK_LIE_SUGGESTIONS.length)];
+      document.getElementById('lieAnswerInput').value = suggestion;
+    });
+
+    document.getElementById('submitLieForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lieVal = document.getElementById('lieAnswerInput').value.trim();
+      if (!lieVal) return;
+
+      const currentQ = state.deck[state.qIndex];
+      if (lieVal.toLowerCase() === currentQ.correct.toLowerCase()) {
+        showToast('اكتب إجابة خاطئة لخداع اللاعبين وليس الإجابة الصحيحة!', 'rose');
+        return;
+      }
+
+      state.myLieText = lieVal;
+      state.stage = 'pick';
+
+      const otherPlayers = state.players.filter(p => !p.isMe);
+      const shuffledBots = shuffleArray(currentQ.bots);
+
+      // بناء 5 خيارات: الإجابة الصحيحة + خدعة اللاعب + خيارات من لاعبين وروبوتات
+      const choices = [
+        {
+          id: 'choice_true',
+          text: currentQ.correct,
+          isCorrect: true,
+          authorName: 'الحقيقة',
+          sourceType: '✓ حقيقة'
+        },
+        {
+          id: 'choice_lie_me',
+          text: state.myLieText,
+          isCorrect: false,
+          authorName: state.hostName,
+          sourceType: 'خدعتك'
+        }
+      ];
+
+      const neededMore = 5 - choices.length;
+      for (let i = 0; i < neededMore; i++) {
+        const p = otherPlayers[i % otherPlayers.length] || { name: `روبوت_${i + 1}`, isBot: true };
+        const botAns = shuffledBots[i % shuffledBots.length] || `تخمين ${i + 1}`;
+        const safeText = choices.some(c => c.text.toLowerCase() === botAns.toLowerCase())
+          ? `${botAns} (${p.name})`
+          : botAns;
+        choices.push({
+          id: `choice_other_${i}`,
+          text: safeText,
+          isCorrect: false,
+          authorName: p.name,
+          sourceType: p.isBot ? 'روبوت' : 'لاعب'
+        });
+      }
+
+      state.currentChoices = shuffleArray(choices).slice(0, 5);
+
+      document.getElementById('roundStageLabel').textContent = 'الخطوة 2: اختر الإجابة الصحيحة من 5 خيارات';
+      document.getElementById('submitLieForm').classList.add('hidden');
+      document.getElementById('stepPickAnswer').classList.remove('hidden');
+
+      const grid = document.getElementById('fiveChoicesGrid');
+      grid.innerHTML = '';
+
+      state.currentChoices.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'game-btn w-full text-right p-4 rounded-2xl surface-tile hover:border-neonCyan text-white font-bold text-sm flex items-center justify-between gap-3 cursor-pointer';
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-neonViolet/20 text-purple-200 font-mono font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span>${ch.text}</span>
+          </div>
+          <span class="text-xs text-slate-400 font-bold shrink-0">اختيار</span>
+        `;
+        btn.addEventListener('click', () => handlePickChoice(ch.id));
+        grid.appendChild(btn);
+      });
+    });
+
+    function handlePickChoice(choiceId) {
+      if (state.stage !== 'pick') return;
+      state.stage = 'reveal';
+      state.pickedChoiceId = choiceId;
+
+      const pickedChoice = state.currentChoices.find(c => c.id === choiceId);
+      const correctChoice = state.currentChoices.find(c => c.isCorrect);
+      const me = state.players.find(p => p.isMe);
+      const otherPlayers = state.players.filter(p => !p.isMe);
+
+      let fooledCount = 0;
+
+      // محاكاة تصويت بقية اللاعبين والروبوتات
+      otherPlayers.forEach(voter => {
+        const roll = Math.random();
+        let chosen;
+        if (roll < 0.35) {
+          chosen = correctChoice;
+        } else if (roll < 0.65) {
+          chosen = state.currentChoices.find(c => c.id === 'choice_lie_me') || correctChoice;
+        } else {
+          const decoysOnly = state.currentChoices.filter(c => !c.isCorrect);
+          chosen = decoysOnly[Math.floor(Math.random() * decoysOnly.length)] || correctChoice;
+        }
+
+        if (chosen && chosen.isCorrect) {
+          voter.score += 100;
+        }
+        if (chosen && chosen.id === 'choice_lie_me') {
+          fooledCount++;
+        }
+      });
+
+      state.totalFooledCount += fooledCount;
+      const fooledPoints = fooledCount * 75;
+
+      let pickedCorrect = false;
+      let earnedPoints = 0;
+
+      if (pickedChoice && pickedChoice.isCorrect) {
+        pickedCorrect = true;
+        state.correctAnswersCount++;
+        state.streak++;
+        state.bestStreak = Math.max(state.bestStreak, state.streak);
+        const streakBonus = Math.min((state.streak - 1) * 20, 100);
+        earnedPoints = 100 + streakBonus + fooledPoints;
+        me.score += earnedPoints;
+        playResultTone(true);
+      } else {
+        state.streak = 0;
+        earnedPoints = fooledPoints;
+        me.score += earnedPoints;
+        playResultTone(false);
+      }
+
+      document.getElementById('roundStageLabel').textContent = 'الخطوة 3: كشف النتائج والنقاط';
+      document.getElementById('stepPickAnswer').classList.add('hidden');
+      document.getElementById('stepRoundReveal').classList.remove('hidden');
+
+      const verdictBanner = document.getElementById('roundVerdictBanner');
+      const verdictTitle = document.getElementById('roundVerdictTitle');
+      const verdictSub = document.getElementById('roundVerdictSub');
+      const fooledCard = document.getElementById('fooledNoticeCard');
+      const fooledText = document.getElementById('fooledNoticeText');
+
+      if (pickedCorrect) {
+        verdictBanner.className = 'p-4 rounded-2xl border bg-emerald-500/15 border-emerald-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        verdictTitle.className = 'text-lg sm:text-xl font-black text-emerald-300';
+        verdictTitle.textContent = state.streak > 1
+          ? `🎉 مبروك! إجابة صحيحة (سلسلة ${state.streak}🔥)`
+          : '🎉 مبروك! اخترت الإجابة الصحيحة';
+        verdictSub.textContent = `حصلت على +${earnedPoints} نقطة في هذه الجولة.`;
+      } else {
+        verdictBanner.className = 'p-4 rounded-2xl border bg-rose-500/15 border-rose-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
+        verdictTitle.className = 'text-lg sm:text-xl font-black text-rose-300';
+        verdictTitle.textContent = '❌ إجابة غير صحيحة — انقطعت السلسلة';
+        verdictSub.textContent = `الإجابة الصحيحة هي: «${correctChoice ? correctChoice.text : ''}»`;
+      }
+
+      if (fooledCount > 0) {
+        fooledCard.classList.remove('hidden');
+        fooledText.textContent = `لقد خدعت ${fooledCount} ${fooledCount === 1 ? 'مشاركاً' : 'مشاركين'} بإجابتك الكاذبة وربحت +${fooledPoints} نقطة إضافية!`;
+      } else {
+        fooledCard.classList.add('hidden');
+        fooledText.textContent = '';
+      }
+
+      const breakdownList = document.getElementById('roundChoicesBreakdown');
+      breakdownList.innerHTML = '';
+
+      state.currentChoices.forEach(ch => {
+        const isUserPick = ch.id === choiceId;
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-2xl border flex items-center justify-between gap-3 text-xs sm:text-sm ${
+          ch.isCorrect
+            ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-100'
+            : (ch.id === 'choice_lie_me'
+              ? 'bg-amber-400/10 border-amber-300/40 text-amber-100'
+              : 'surface-tile text-slate-200')
+        }`;
+        row.innerHTML = `
+          <div>
+            <div class="font-extrabold">${ch.text}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">المصدر: ${ch.authorName} (${ch.sourceType})</div>
+          </div>
+          <div class="text-left shrink-0 space-y-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-black ${
+              ch.isCorrect ? 'bg-emerald-500/20 text-emerald-300' : 'bg-white/10 text-slate-300'
+            }">${ch.isCorrect ? '✓ صحيحة' : 'خدعة'}</span>
+            ${isUserPick ? '<div class="text-[10px] font-extrabold text-neonCyan">اختيارك</div>' : ''}
+          </div>
+        `;
+        breakdownList.appendChild(row);
+      });
+
+      const isLast = state.qIndex >= state.deck.length - 1;
+      document.getElementById('nextQuestionBtn').textContent = isLast
+        ? 'إنهاء المباراة وعرض النتيجة النهائية 🏆'
+        : 'السؤال التالي ←';
+
+      updateHud();
+      renderLeaderboard();
+    }
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      if (state.qIndex < state.deck.length - 1) {
+        state.qIndex++;
+        loadQuestionRound();
+      } else {
+        finishMatch();
+      }
+    });
+
+    function finishMatch() {
+      const sorted = [...state.players].sort((a, b) => b.score - a.score);
+      const winner = sorted[0];
+      const finalList = document.getElementById('finalLeaderboardList');
+      finalList.innerHTML = '';
+
+      sorted.forEach((p, idx) => {
+        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : `#${idx + 1}`));
+        const item = document.createElement('div');
+        item.className = `p-4 rounded-2xl border flex items-center justify-between gap-3 ${
+          p.isMe
+            ? 'bg-neonViolet/20 border-neonViolet text-white'
+            : 'surface-tile text-slate-200'
+        }`;
+        item.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-xl font-black">${medal}</span>
+            <div>
+              <div class="font-black text-sm">${p.name} ${p.isMe ? '(أنت)' : (p.isBot ? '🤖' : '👤')}</div>
+              <div class="text-[11px] text-slate-400">${p.isMe ? `أعلى سلسلة: ${state.bestStreak}🔥 • مخدوعون: ${state.totalFooledCount}` : 'منافس في الغرفة'}</div>
+            </div>
+          </div>
+          <div class="font-mono font-black text-base text-neonGold">${p.score} نقطة</div>
+        `;
+        finalList.appendChild(item);
+      });
+
+      document.getElementById('finalWinnerBanner').textContent =
+        winner && winner.isMe
+          ? `🏆 مبروك! أنت صاحب أعلى عدد من النقاط (${winner.score} نقطة)`
+          : `🏆 الفائز بالمركز الأول: ${winner ? winner.name : 'بطل الجولة'} (${winner ? winner.score : 0} نقطة)`;
+
+      document.getElementById('finalCorrectCount').textContent = `${state.correctAnswersCount}/${state.deck.length}`;
+      document.getElementById('finalFooledCount').textContent = `${state.totalFooledCount}`;
+      document.getElementById('finalBestStreak').textContent = `${state.bestStreak}🔥`;
+
+      setScreen('screenResults');
+      showToast('انتهت المباراة بنجاح! تم احتساب النقاط النهائية 🏆', 'emerald');
+    }
+
+    document.getElementById('playAgainBtn').addEventListener('click', startMatch);
+    document.getElementById('backToLobbyBtn').addEventListener('click', () => {
+      setScreen('screenCreate');
+    });
+
+    function copyRoomInviteLink() {
+      const shareUrl = getShareableRoomUrl();
+      syncRoomLinkBar();
+
+      const fallbackCopy = () => {
+        try {
+          const temp = document.createElement('input');
+          temp.value = shareUrl;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.opacity = '0';
+          document.body.appendChild(temp);
+          temp.focus();
+          temp.select();
+          temp.setSelectionRange(0, temp.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(temp);
+          if (ok) {
+            showToast(`تم نسخ رابط الغرفة (${state.roomCode}) للمشاركة 🔗`, 'cyan');
+          } else {
+            showToast('الرابط جاهز في شريط العنوان أعلاه — انسخه مباشرة 🔗', 'cyan');
+          }
+        } catch (err) {
+          showToast('الرابط جاهز في شريط العنوان أعلاه — انسخه مباشرة 🔗', 'cyan');
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast(`تم نسخ رابط الغرفة (${state.roomCode}) للمشاركة 🔗`, 'cyan');
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    document.getElementById('copyRoomLinkLobbyBtn').addEventListener('click', copyRoomInviteLink);
+    document.getElementById('copyRoomLinkTopBtn').addEventListener('click', copyRoomInviteLink);
+
+    document.getElementById('simulateJoinerBtn').addEventListener('click', () => {
+      const sampleNames = ['سارة المنصور', 'طارق العتيبي', 'نورا الحسن', 'عمر الدليمي', 'ليلى الكندري'];
+      const unused = sampleNames.filter(n => !state.connectedGuests.includes(n));
+      const nextName = unused.length ? unused[0] : `ضيف_${state.connectedGuests.length + 1}`;
+      addGuestToRoom(nextName);
+    });
+
+    document.getElementById('openRoomInNewTabBtn').addEventListener('click', () => {
+      const shareUrl = getShareableRoomUrl();
+      try {
+        const opened = window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        if (!opened) {
+          copyRoomInviteLink();
+        }
+      } catch (err) {
+        copyRoomInviteLink();
+      }
+    });
+
+    setQuestionsCount(20);
+    syncRoomLinkBar();
+    setScreen('screenCreate');
+
+    if (invitedByLink) {
+      showToast(`تم الدخول عبر رابط الغرفة #${state.roomCode} 🎉`, 'emerald');
+    }
+  </script>
+</body>
+</html>
